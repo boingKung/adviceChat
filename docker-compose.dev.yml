@@ -1,0 +1,22 @@
+services:
+  advice-chat-dev:
+    image: node:20-alpine
+    container_name: advice-chat-dev
+    working_dir: /app
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env.production
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      HOSTNAME: 0.0.0.0
+      NODE_TLS_REJECT_UNAUTHORIZED: "0"
+      WATCHPACK_POLLING: "true"
+      CHOKIDAR_USEPOLLING: "true"
+    volumes:
+      - ./:/app
+      - /app/node_modules
+      - /app/.next
+    command: sh -c "npm install && npm run dev"
+    restart: unless-stopped

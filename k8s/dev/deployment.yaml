@@ -1,0 +1,78 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: adv-chat-deploy-dev
+  labels:
+    app: adv-chat-dev
+
+spec:
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+
+  selector:
+    matchLabels:
+      app: adv-chat-dev
+
+  template:
+    metadata:
+      labels:
+        app: adv-chat-dev
+
+    spec:
+      imagePullSecrets:
+        - name: swr-images-dev
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: adv-chat-container-dev
+          image: swr.ap-southeast-2.myhuaweicloud.com/bankalonso/adv-chat-dev:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3000
+          # --- สำหรับ Debug: Downward API ---
+          envFrom:
+            - secretRef:
+                name: adv-chat-secret
+          env:
+            - name: NODE_ENV
+              value: "production"
+
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: POD_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.podIP
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+          # -----------------------------------
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1024Mi"
+              
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 3000
+            initialDelaySeconds: 20
+            timeoutSeconds: 5
+            periodSeconds: 10
+
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 3000
+            initialDelaySeconds: 30
+            timeoutSeconds: 5
+            periodSeconds: 20

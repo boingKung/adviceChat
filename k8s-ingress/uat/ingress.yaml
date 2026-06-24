@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: adv-chat-ingress-uat
+  annotations:
+    kubernetes.io/elb.listener-master-ingress: "default/ingress-uat"
+
+spec:
+  ingressClassName: cce
+  tls:
+    - hosts:
+        - "uatadvchat.advice.in.th"
+  rules:
+    - host: "uatadvchat.advice.in.th"
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: adv-chat-service-uat
+                port:
+                  number: 3000

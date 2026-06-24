@@ -1,0 +1,475 @@
+.app-shell-main:has(.status-dashboard-page) {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.status-dashboard-page {
+  min-height: calc(100vh - var(--topbar-height));
+  background: #f7f9fc;
+  padding: 24px;
+  color: #172033;
+  font-size: 24px;
+  overflow: visible;
+}
+
+.status-dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.status-dashboard-header h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #172033;
+}
+
+.status-dashboard-header p {
+  margin: 6px 0 0;
+  color: #627084;
+  font-size: 24px;
+}
+
+.status-dashboard-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.status-dashboard-refresh,
+.status-dashboard-icon-button {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #26364f;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.status-dashboard-refresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 18px;
+  border-radius: 8px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.status-dashboard-refresh:hover:not(:disabled),
+.status-dashboard-icon-button:hover {
+  background: #eef4ff;
+  border-color: #8fb3ff;
+  color: #1d4ed8;
+}
+
+.status-dashboard-refresh:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.status-dashboard-refresh svg,
+.status-dashboard-icon-button svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.status-dashboard-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.status-dashboard-message-monitor {
+  margin-bottom: 18px;
+}
+
+.status-dashboard-message-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.status-dashboard-metric,
+.status-dashboard-system-block,
+.status-dashboard-channel,
+.status-dashboard-check,
+.status-dashboard-empty,
+.status-dashboard-error {
+  background: #ffffff;
+  border: 1px solid #dbe3ef;
+  border-radius: 8px;
+}
+
+.status-dashboard-metric {
+  padding: 16px;
+  min-height: 90px;
+}
+
+.status-dashboard-metric-label {
+  color: #69778c;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.status-dashboard-metric-value {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #172033;
+}
+
+.status-dashboard-system {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.status-dashboard-system-block {
+  padding: 18px;
+  min-width: 0;
+}
+
+.status-dashboard-section-head,
+.status-dashboard-check-head,
+.status-dashboard-channel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.status-dashboard-section-head h2,
+.status-dashboard-check-head h4,
+.status-dashboard-channel-title h3 {
+  margin: 0;
+  color: #172033;
+}
+
+.status-dashboard-section-head h2 {
+  font-size: 28px;
+  line-height: 1.25;
+}
+
+.status-dashboard-section-head > span {
+  color: #6b7280;
+  font-size: 24px;
+}
+
+.status-dashboard-system-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 18px;
+  margin-top: 16px;
+}
+
+.status-dashboard-kv {
+  min-width: 0;
+}
+
+.status-dashboard-kv span {
+  display: block;
+  color: #7b8798;
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.status-dashboard-kv strong {
+  display: block;
+  color: #26364f;
+  font-size: 24px;
+  font-weight: 650;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-dashboard-uri {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #f3f6fb;
+  color: #4a5a70;
+  font-size: 24px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-dashboard-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 24px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-dashboard-badge.ok {
+  background: #e9f8ef;
+  color: #137a36;
+}
+
+.status-dashboard-badge.warning {
+  background: #fff4df;
+  color: #9a5b00;
+}
+
+.status-dashboard-badge.error {
+  background: #ffecec;
+  color: #b42318;
+}
+
+.status-dashboard-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  display: inline-block;
+  flex: 0 0 auto;
+}
+
+.status-dashboard-dot.ok {
+  background: #16a34a;
+}
+
+.status-dashboard-dot.warning {
+  background: #f59e0b;
+}
+
+.status-dashboard-dot.error {
+  background: #dc2626;
+}
+
+.status-dashboard-channels {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.status-dashboard-channel-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.status-dashboard-channel {
+  padding: 18px;
+}
+
+.status-dashboard-channel-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.status-dashboard-channel-title h3 {
+  font-size: 28px;
+  line-height: 1.25;
+}
+
+.status-dashboard-channel-title p {
+  margin: 3px 0 0;
+  color: #6b7280;
+  font-size: 24px;
+}
+
+.status-dashboard-provider {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.status-dashboard-provider.line {
+  background: #06c755;
+}
+
+.status-dashboard-provider.facebook {
+  background: #1877f2;
+}
+
+.status-dashboard-credentials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.status-dashboard-credential {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #f3f6fb;
+  color: #4a5a70;
+  font-size: 24px;
+  font-weight: 650;
+}
+
+.status-dashboard-channel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.status-dashboard-message-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(96px, 0.7fr)) minmax(180px, 1.4fr);
+  gap: 10px;
+  margin: 0 0 16px;
+}
+
+.status-dashboard-message-strip > div {
+  min-width: 0;
+  border: 1px solid #e3e9f2;
+  border-radius: 8px;
+  background: #f8fafc;
+  padding: 10px 12px;
+}
+
+.status-dashboard-message-strip span {
+  display: block;
+  color: #7b8798;
+  font-size: 24px;
+  font-weight: 650;
+  margin-bottom: 5px;
+}
+
+.status-dashboard-message-strip strong {
+  display: block;
+  color: #172033;
+  font-size: 24px;
+  font-weight: 750;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-dashboard-check {
+  padding: 14px;
+  min-width: 0;
+}
+
+.status-dashboard-check-head {
+  margin-bottom: 12px;
+}
+
+.status-dashboard-check-head h4 {
+  font-size: 28px;
+  line-height: 1.3;
+}
+
+.status-dashboard-url-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin-bottom: 12px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #f3f6fb;
+}
+
+.status-dashboard-url-row span {
+  min-width: 0;
+  flex: 1 1 auto;
+  color: #31445f;
+  font-size: 24px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-dashboard-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 7px;
+  padding: 0;
+  flex: 0 0 auto;
+}
+
+.status-dashboard-note {
+  margin: 12px 0 0;
+  color: #64748b;
+  font-size: 24px;
+  line-height: 1.45;
+}
+
+.status-dashboard-empty,
+.status-dashboard-error {
+  padding: 16px;
+  color: #64748b;
+}
+
+.status-dashboard-error {
+  margin-bottom: 16px;
+  border-color: #fecaca;
+  background: #fff1f2;
+  color: #b42318;
+}
+
+@media (max-width: 1180px) {
+  .status-dashboard-summary,
+  .status-dashboard-message-grid,
+  .status-dashboard-system,
+  .status-dashboard-channel-grid,
+  .status-dashboard-message-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .status-dashboard-page {
+    padding: 16px;
+  }
+
+  .status-dashboard-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .status-dashboard-header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .status-dashboard-system-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,171 @@
+.loginPage{
+  display: flex;
+  min-height: 100vh;     /* ให้เต็มจอ */
+  width: 100%;
+}
+
+.loginLeft{
+  user-select: none;
+  width: 30%;
+  min-width: 360px; /* แล้วแต่ดีไซน์ */
+  background-image: url("/image/left_image_login.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.loginRight{
+  user-select: none;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color:#000;
+  min-height: 100vh;
+  padding: 48px;
+  box-sizing: border-box;
+}
+
+.rightMain{
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.LeftWord{
+  display:flex;
+  align-items: center; 
+  justify-content: center;
+  gap: 12px;
+}
+.LeftWord .a-text{
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+
+}
+/* จำกัดความกว้างกล่องขวาให้เหมือนภาพ */
+.RightWord{
+  width: 560px;
+  max-width: 100%;
+  display:flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+  line-height: 1.2;
+}
+
+/* form */
+.loginForm{
+  margin-top: 18px;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  gap: 16px;
+}
+
+.fieldLabel{
+  display:block;
+  margin-bottom: 8px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+}
+.req{ color:#ef4444; }
+
+/* input with icons */
+.inputWrap{
+  position: relative;
+  width: 100%;
+}
+
+.inputControl{
+  width: 100%;
+  height: 68px;
+  border: 1px solid #D1D5DB;
+  border-radius: 12px;
+  padding-left: 54px;     /* เผื่อไอคอนซ้าย */
+  padding-right: 54px;    /* เผื่อไอคอนขวา */
+  font-size: 20px;
+  outline: none;
+  background: #fff;
+  color:#111827;
+}
+
+.inputControl::placeholder{ color:#9CA3AF; }
+
+.inputControl:focus{
+  border-color:#2563EB;
+  box-shadow: 0 0 0 3px rgba(37,99,235,.15);
+}
+
+.iconLeft{
+  position:absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color:#6B7280;
+  pointer-events:none;
+}
+
+.iconBtnRight{
+  position:absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: transparent;
+  color:#6B7280;
+  cursor: pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.forgotRow{
+  width:100%;
+  display:flex;
+  justify-content:flex-end;
+  margin-top: -6px;
+}
+.forgotLink{
+  color:#111827;
+  text-decoration: underline;
+  font-size: 18px;
+}
+
+.btnLogin{
+  margin-top: 10px;
+  width: 100%;
+  height: 74px;
+  border: none;
+  border-radius: 999px;
+  background: #1D4ED8;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btnLogin:hover{ background:#1E40AF; }
+.loginFooter{
+  width: 100%;
+  display:flex;
+  justify-content:center;
+  gap: 5px;
+  padding-top: 24px;
+  /* color:#000000; */
+  font-size: 18px;
+}
+
+.footerLink{
+  color:#000000;
+  /* text-decoration: underline; */
+}
+.footerDot{ opacity: 1; }

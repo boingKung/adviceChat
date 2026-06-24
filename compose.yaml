@@ -1,0 +1,18 @@
+services:
+  advice-chat:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: advice-chat:latest
+    container_name: advice-chat
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env.production
+    environment:
+      NODE_ENV: production
+      NODE_TLS_REJECT_UNAUTHORIZED: "0"
+      PORT: 3000
+    volumes:
+      - ./data/profile-images:/app/public/image/profile
+    restart: unless-stopped

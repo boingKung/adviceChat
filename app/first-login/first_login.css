@@ -1,0 +1,248 @@
+.first-login-page {
+  min-height: 100vh;
+  background: #ffffff;
+  overflow: visible;
+}
+
+.first-login-main {
+  min-height: 100vh;
+  padding: 40px 32px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  box-sizing: border-box;
+}
+
+.first-login-card {
+  width: 100%;
+  max-width: 760px;
+  background: transparent;
+}
+
+.first-login-title {
+  font-size: 30px;
+  font-weight: 600;
+  color: #111827;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 8px;
+}
+
+.first-login-invalid-box {
+  margin-top: 20px;
+}
+
+.profile-banner {
+  margin-top: 12px;
+  height: 176px;
+  border-radius: 16px;
+  background-image: url("/image/profile-bg-img.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: visible;
+}
+
+.profile-avatar-wrap {
+  position: absolute;
+  left: 50%;
+  top: 20px;
+  transform: translateX(-50%);
+  width: 144px;
+  height: 144px;
+}
+
+.profile-avatar,
+.profile-avatar-fallback {
+  width: 144px;
+  height: 144px;
+  border-radius: 999px;
+  border: 1px solid #d7d7d7;
+  object-fit: cover;
+  background: #f3f4f6;
+}
+
+.profile-avatar-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: 700;
+  color: #2555c0;
+}
+
+.profile-avatar-edit {
+  position: absolute;
+  right: 0px;
+  bottom: 4px;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #ffffff;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #2555c0;
+  cursor: pointer;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.first-login-hidden-file {
+  display: none;
+}
+
+.profile-label {
+  display: block;
+  margin-top: 18px;
+  margin-bottom: 8px;
+  font-size: 24px;
+  color: #6b7280;
+}
+
+.required {
+  color: #ef4444;
+  margin-left: 2px;
+}
+
+.first-login-name-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.profile-input-wrap {
+  position: relative;
+}
+
+.profile-input {
+  width: 100%;
+  height: 44px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 0 14px;
+  font-size: 24px;
+  color: #111827;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.profile-input.with-eye {
+  padding-right: 56px;
+}
+
+.profile-input:focus {
+  border-color: #2555c0;
+  box-shadow: 0 0 0 2px rgba(37, 85, 192, 0.08);
+}
+
+.profile-input.disabled {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.password-eye-btn {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  padding: 0;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.password-eye-btn svg {
+  display: block;
+}
+
+.profile-section-title {
+  margin-top: 10px;
+  padding-top: 12px;
+  font-size: 30px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.rule-for-change {
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 16px;
+}
+
+.rule-pass {
+  gap: 8px;
+  display: flex;
+  align-items: center;
+  font-size: 24px;
+  color: #9ca3af;
+  margin-top: 2px;
+}
+
+.rule-pass svg {
+  color: #9ca3af;
+  flex-shrink: 0;
+}
+
+.rule-pass.active,
+.rule-pass.active svg {
+  color: #12b76a;
+}
+
+.profile-actions {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.profile-outline-blue-btn {
+  min-width: 180px;
+  height: 40px;
+  border-radius: 8px;
+  background: #2555c0;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 40px;
+  letter-spacing: 0%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 32px;
+  border: 1px solid #2555c0;
+  color: #ffffff;
+}
+
+.profile-outline-blue-btn:hover:not(:disabled) {
+  background: #ffffff;
+  color: #2555c0;
+}
+
+.profile-outline-blue-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.profile-error {
+  margin-top: 18px;
+  color: #dc2626;
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .first-login-main {
+    padding: 24px 16px;
+  }
+
+  .first-login-name-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

@@ -1,0 +1,89 @@
+.inputWrap{
+  position: relative;
+  width: 100%;
+}
+.iconLeft{
+  position:absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color:#6B7280;
+  pointer-events:none;
+}
+.inputControl{    
+  color: #111827;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  outline: none;
+  width: 100%;
+  height: 64px;
+  padding: 10px 16px 10px 54px;
+  font-size: 20px;
+}
+
+.inputControl::placeholder{ color:#9CA3AF; }
+
+.inputControl:focus{
+  border-color:#2563EB;
+  box-shadow: 0 0 0 3px rgba(37,99,235,.15);
+}
+.tbl-wrap{
+  margin-top: 18px;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.tbl{
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.tbl thead th{
+  background: #F3F4F6;
+  color: #6B7280;
+  font-weight: 600;
+  font-size: 32px;
+  padding: 14px 18px;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.tbl tbody td{
+  padding: 16px 18px;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.tbl tbody tr:last-child td{
+  border-bottom: none;
+}
+
+.tbl-name{
+  color:#6B7280;
+  font-size: 32px;
+  letter-spacing: .2px;
+}
+
+.tbl tbody tr:hover{
+  background: #F8FAFC;
+}
+
+.tbl tbody tr.is-active{
+  background: #EAF2FF; /* สีฟ้าอ่อนเหมือนรูป */
+}
+
+.tbl-ch-icons{
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+.ch-icon{
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  object-fit: cover;
+  border: 1px solid #E5E7EB; /* จะเอาหรือไม่เอาก็ได้ */
+}

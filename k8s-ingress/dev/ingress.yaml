@@ -1,0 +1,32 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: adv-chat-ingress-dev
+  annotations:
+    kubernetes.io/elb.class: "performance"
+    kubernetes.io/elb.id: "dffa54a1-fa27-4fb0-9894-8d90fe969616"
+    kubernetes.io/elb.port: "443"
+    kubernetes.io/elb.tls-certificate-ids: "3796f52463f4477b9af26a7ea8bf02f1"
+    kubernetes.io/elb.pool-protocol: "http"
+    kubernetes.io/elb.security_policy_id: "30ce3595-3661-4341-bfe2-795936663428"
+    # kubernetes.io/elb.tls-ciphers-policy: "tls-line-webhook"
+    kubernetes.io/elb.https-redirect: "true"
+    kubernetes.io/elb.listener-master-ingress: "default/develop-ingress"
+    # nginx.ingress.kubernetes.io/rewrite-target: ""
+
+spec:
+  ingressClassName: cce
+  tls:
+    - hosts:
+        - "advchat.advice.in.th"
+  rules:
+    - host: "advchat.advice.in.th"
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: adv-chat-service-dev
+                port:
+                  number: 3000

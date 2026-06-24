@@ -1,0 +1,22 @@
+version: 2.0
+
+steps:
+  PRE_BUILD:
+    - checkout:
+        name: "checkout"
+        inputs:
+          scm: "codehub"
+          url: "git@codehub.devcloud.ap-southeast-3.huaweicloud.com:6fcad78ca721494fa41dc2436881260b/Advice-chat.git"
+          branch: "Dev"
+
+  BUILD:
+    - docker:
+        name: "docker build & push"
+        inputs:
+          command: |
+            docker login -u ${SWR_USERNAME} -p ${SWR_PASSWORD} swr.ap-southeast-2.myhuaweicloud.com
+            docker build --build-arg MONGODB_URI=${MONGODB_URI} --build-arg JWT_SECRET=${JWT_SECRET} --build-arg NEXT_PUBLIC_APP_URL=${NEXT_PUBLIC_APP_URL} --build-arg INVITE_TOKEN_EXPIRES_HOURS=${INVITE_TOKEN_EXPIRES_HOURS} -t swr.ap-southeast-2.myhuaweicloud.com/${NAMESPACE}/adv-chat-dev:${COMMIT_ID_SHORTER} .
+            docker tag swr.ap-southeast-2.myhuaweicloud.com/${NAMESPACE}/adv-chat-dev:${COMMIT_ID_SHORTER} swr.ap-southeast-2.myhuaweicloud.com/${NAMESPACE}/adv-chat-dev:latest
+            docker push swr.ap-southeast-2.myhuaweicloud.com/${NAMESPACE}/adv-chat-dev:latest
+            docker push swr.ap-southeast-2.myhuaweicloud.com/${NAMESPACE}/adv-chat-dev:${COMMIT_ID_SHORTER}
+            

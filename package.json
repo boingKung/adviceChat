@@ -1,0 +1,30 @@
+{
+  "name": "advice-chat",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "node server.js",
+    "build": "next build",
+    "start": "set NODE_ENV=production&& node server.js",
+    "ngrok": "ngrok http --url=sapremic-unregimentally-debbie.ngrok-free.app 3000"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie": "^1.1.1",
+    "dotenv": "^17.3.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.2.4",
+    "next": "16.1.6",
+    "nodemailer": "^8.0.3",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "socket.io": "^4.8.3",
+    "socket.io-client": "^4.8.3",
+    "sweetalert2": "^11.26.23",
+    "tailwinds": "^0.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "tailwindcss": "^4"
+  }
+}
